@@ -1,0 +1,8 @@
+{
+  "appId": "com.novawallet.app",
+  "appName": "Nova Wallet",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
