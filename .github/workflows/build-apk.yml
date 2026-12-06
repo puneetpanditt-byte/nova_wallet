@@ -29,7 +29,7 @@ jobs:
         env:
           VITE_API_URL: https://backend-production-1264ee51.up.railway.app/api/v1
         run: |
-          npm ci
+          npm install
           npm run build
           npx cap sync android
 
