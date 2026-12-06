@@ -18,11 +18,24 @@ import adminRoutes from "./modules/admin/admin.routes.js";
 import adminMonitoringRoutes from "./modules/admin-monitoring/monitoring.routes.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet());
 
+const allowedOrigins = [
+    process.env.CLIENT_URL || "http://localhost:5173",
+    "https://localhost",
+    "http://localhost",
+    "capacitor://localhost"
+];
+
 app.use(cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true
 }));
 

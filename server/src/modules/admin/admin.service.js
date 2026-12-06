@@ -735,3 +735,20 @@ export async function getAdminAuditLogs({
         }
     };
 }
+
+
+export async function addFundsToUserWallet(userId, amountRupees) {
+    const amount = Number(amountRupees);
+    if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000) {
+        throw new Error("Invalid amount");
+    }
+    const paise = Math.round(amount * 100);
+    const [result] = await pool.execute(
+        "UPDATE wallets SET balance_paise = balance_paise + ? WHERE user_id = ?",
+        [paise, userId]
+    );
+    if (result.affectedRows === 0) {
+        throw new Error("User wallet not found");
+    }
+    return { userId, addedRupees: amount };
+}

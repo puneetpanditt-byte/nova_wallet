@@ -18,7 +18,8 @@ import {
     adminUserDetailsController,
     adminUpdateUserStatusController,
     adminUpdateWalletStatusController,
-    adminAuditLogsController
+    adminAuditLogsController,
+    adminAddFundsController
 } from "./admin.controller.js";
 
 const router = Router();
@@ -131,6 +132,15 @@ router.patch(
     canManage,
     adminWriteLimiter,
     adminUpdateWalletStatusController
+);
+
+// Add funds to user wallet
+router.post(
+    "/users/:userId/add-funds",
+    adminAuthenticate,
+    canManage,
+    adminWriteLimiter,
+    adminAddFundsController
 );
 
 // Audit logs - privileged access

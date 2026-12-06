@@ -104,6 +104,25 @@ export default function AdminUsers() {
         }
     }
 
+    async function addFundsToWallet(user) {
+        const input = window.prompt(`Enter amount (in ₹) to add to ${user.name}'s wallet:`);
+        if (!input) return;
+        const amount = Number(input);
+        if (!Number.isFinite(amount) || amount <= 0) {
+            window.alert("Please enter a valid positive amount.");
+            return;
+        }
+        try {
+            setBusyId(user.id);
+            await api.post(`/admin/users/${user.id}/add-funds`, { amount });
+            await fetchUsers();
+        } catch (err) {
+            window.alert(err.response?.data?.message || "Unable to add funds");
+        } finally {
+            setBusyId("");
+        }
+    }
+
     async function updateWalletStatus(user) {
 
         if (!user.wallet) return;
@@ -344,6 +363,15 @@ export default function AdminUsers() {
                                                 </button>
 
                                                 {user.wallet && (
+                                                    <>
+                                                    <button
+                                                        disabled={busyId !== ""}
+                                                        onClick={() => addFundsToWallet(user)}
+                                                        title="Add money to wallet"
+                                                        className="flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
+                                                    >
+                                                        Add ₹
+                                                    </button>
 
                                                     <button
                                                         disabled={busyId !== ""}
@@ -363,7 +391,7 @@ export default function AdminUsers() {
                                                         }
 
                                                     </button>
-
+                                                    </>
                                                 )}
 
                                             </div>

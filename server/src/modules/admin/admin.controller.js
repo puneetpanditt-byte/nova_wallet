@@ -337,3 +337,23 @@ export async function adminAuditLogsController(req, res) {
         });
     }
 }
+
+export async function adminAddFundsController(req, res) {
+    try {
+        const result = await adminService.addFundsToUserWallet(
+            req.params.userId,
+            req.body?.amount
+        );
+        return res.status(200).json({
+            success: true,
+            message: `₹${result.addedRupees} added to wallet`,
+            data: result
+        });
+    } catch (error) {
+        console.error("Admin Add Funds Error:", error.message);
+        return res.status(400).json({
+            success: false,
+            message: error.message || "Unable to add funds"
+        });
+    }
+}
