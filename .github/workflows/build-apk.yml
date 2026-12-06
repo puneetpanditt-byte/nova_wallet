@@ -24,6 +24,9 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install client dependencies & build
         working-directory: client
         env:
@@ -36,6 +39,7 @@ jobs:
       - name: Build Debug APK
         working-directory: client/android
         run: |
+          sed -i 's/\r$//' gradlew
           chmod +x gradlew
           ./gradlew assembleDebug
 
